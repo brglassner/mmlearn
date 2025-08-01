@@ -1,0 +1,2881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BigBrain Myanmar - Preview</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(180deg, #2E5BFF 0%, #6B85FF 100%);
+            min-height: 100vh;
+            color: white;
+        }
+        
+        .app-container {
+            max-width: 400px;
+            margin: 0 auto;
+            min-height: 100vh;
+            background: linear-gradient(180deg, #2E5BFF 0%, #6B85FF 100%);
+        }
+        
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 16px;
+            background: transparent;
+        }
+        
+        .app-title {
+            font-size: 20px;
+            font-weight: bold;
+        }
+        
+        .level-coin-display {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            white-space: nowrap;
+        }
+        
+        .level-badge {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+        
+        .coins-badge {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .content {
+            padding: 16px;
+            flex: 1;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 16px;
+            color: #1A1A1A;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .welcome-card h2 {
+            font-size: 24px;
+            margin-bottom: 8px;
+            color: #1A1A1A;
+        }
+        
+                .coin-level-card {
+            background: linear-gradient(145deg, #FFD700 0%, #FFA500 100%);
+            color: white;
+            border-radius: 24px;
+            padding: 28px;
+            margin-bottom: 16px;
+            box-shadow: 0 8px 32px rgba(255, 215, 0, 0.25);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .coin-level-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.8), transparent);
+        }
+        
+        .coin-level-card h2 {
+            color: white;
+            margin-bottom: 12px;
+            font-size: 28px;
+        }
+        
+        .coin-display {
+            font-size: 48px;
+            font-weight: bold;
+            margin: 16px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .level-info {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 12px;
+            border-radius: 12px;
+            margin-top: 12px;
+        }
+        
+        .next-level-info {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-top: 8px;
+        }
+        
+        /* New Progress Design Styles */
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+        
+        .progress-title {
+            font-size: 24px;
+            font-weight: 800;
+            color: white;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .level-badge-large {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+        }
+        
+        .coin-showcase {
+            margin: 16px 0 24px 0;
+            position: relative;
+        }
+        
+        .coin-row {
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            gap: 12px;
+        }
+        
+        .coin-icon {
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+            animation: subtle-pulse 3s ease-in-out infinite;
+            flex-shrink: 0;
+            line-height: 1;
+            margin-top: 4px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .coin-svg {
+            width: 72px;
+            height: 72px;
+            display: block;
+        }
+        
+        .coin-icon-small {
+            width: 16px;
+            height: 16px;
+            display: inline-block;
+            vertical-align: middle;
+            margin-right: 4px;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4));
+        }
+        
+        .coin-icon-tiny {
+            width: 12px;
+            height: 12px;
+            display: inline-block;
+            vertical-align: middle;
+            margin-left: 4px;
+            filter: drop-shadow(0 1px 3px rgba(0,0,0,0.5));
+        }
+        
+        @keyframes subtle-pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .coin-info {
+            text-align: left;
+        }
+        
+        .coin-amount {
+            font-size: 56px;
+            font-weight: 900;
+            line-height: 1;
+            color: white;
+            text-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            margin-bottom: 4px;
+        }
+        
+        .coin-label {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+        
+        .level-progress-wrapper {
+            margin: 24px 0;
+        }
+        
+        .level-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 16px;
+            font-size: 16px;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .level-start, .level-end {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            padding: 8px 12px;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+        }
+        
+        .progress-track {
+            margin: 28px 0;
+        }
+        
+        .track-endpoints {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            padding: 0 8px;
+        }
+        
+        .endpoint {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 8px 12px;
+            min-width: 60px;
+        }
+        
+        .endpoint-level {
+            font-size: 11px;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.8);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .endpoint-value {
+            font-size: 14px;
+            font-weight: 800;
+            color: white;
+            margin-top: 2px;
+        }
+        
+        .progress-rail {
+            position: relative;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            overflow: visible;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #32CD32, #90EE90, #98FB98);
+            border-radius: 10px;
+            transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 
+                0 0 20px rgba(50, 205, 50, 0.5),
+                0 0 0 1px rgba(255, 255, 255, 0.3) inset;
+        }
+        
+        .progress-indicator {
+            position: absolute;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            transition: left 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .indicator-glow {
+            width: 36px;
+            height: 36px;
+            background: radial-gradient(circle, rgba(50,205,50,0.6) 0%, transparent 70%);
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: glow-pulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes glow-pulse {
+            0%, 100% { opacity: 0.6; transform: translate(-50%, -50%) scale(1); }
+            50% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+        }
+        
+        .indicator-core {
+            width: 20px;
+            height: 20px;
+            background: linear-gradient(145deg, #32CD32, #228B22);
+            border: 3px solid white;
+            border-radius: 50%;
+            box-shadow: 
+                0 4px 12px rgba(0,0,0,0.3),
+                0 0 0 2px rgba(50, 205, 50, 0.3);
+        }
+        
+        .bonus-section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            color: white;
+            margin-bottom: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+        
+        .bonus-section h3 {
+            color: white;
+            margin-bottom: 16px;
+        }
+        
+        .bonus-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .bonus-reward {
+            background: #FFD700;
+            color: #1A1A1A;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-weight: bold;
+            font-size: 12px;
+            text-shadow: none;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .coin-display {
+            font-size: 36px;
+            text-align: center;
+            margin: 15px 0;
+            font-weight: bold;
+            color: #FFD700;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .level-info {
+            text-align: center;
+            color: white;
+        }
+        
+        .level-info > div:first-child {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        
+        .next-level-info {
+            font-size: 14px;
+            opacity: 0.9;
+            background: rgba(255,255,255,0.1);
+            padding: 8px;
+            border-radius: 8px;
+        }
+        
+        .bonus-section h3 {
+            margin: 0 0 15px 0;
+            color: white;
+            text-align: center;
+        }
+        
+        .bonus-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .bonus-item:last-child {
+            border-bottom: none;
+        }
+        
+        .level-progress-section {
+            margin: 20px 0;
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .level-markers {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+        
+        .level-marker {
+            text-align: center;
+            flex: 1;
+        }
+        
+        .level-marker.current-level .level-number {
+            font-weight: bold;
+            color: #1A1A1A;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 4px 8px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        
+        .level-marker.next-level .level-number {
+            font-weight: bold;
+            color: #1A1A1A;
+            background: rgba(255, 255, 255, 0.7);
+            padding: 4px 8px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        
+        .level-coins {
+            font-size: 11px;
+            color: #1A1A1A;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 2px 6px;
+            border-radius: 6px;
+            margin-top: 4px;
+            display: inline-block;
+        }
+        
+        .progress-bar-container {
+            position: relative;
+            margin: 15px 0;
+        }
+        
+        .level-progress-bar {
+            width: 100%;
+            height: 16px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 8px;
+            overflow: visible;
+            position: relative;
+        }
+        
+        .level-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #90EE90, #32CD32);
+            border-radius: 8px;
+            transition: width 0.3s ease;
+        }
+        
+        .current-position {
+            position: absolute;
+            top: -5px;
+            transform: translateX(-50%);
+            transition: left 0.3s ease;
+        }
+        
+        .position-indicator {
+            width: 26px;
+            height: 26px;
+            background: white;
+            border: 3px solid #90EE90;
+            border-radius: 50%;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        
+        .level-progress-container {
+            margin: 20px 0 15px 0;
+        }
+        
+        .learning-progress-info {
+            margin-top: 16px;
+        }
+        
+        .module-info {
+            text-align: center;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 8px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .keep-learning-btn {
+            width: 100%;
+            background: linear-gradient(145deg, #FFD700 0%, #FFA500 50%, #FF8C00 100%);
+            color: white;
+            border: none;
+            padding: 20px 24px 16px 24px;
+            border-radius: 16px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 0px;
+            box-shadow: 
+                0 6px 20px rgba(255, 215, 0, 0.4),
+                0 0 0 1px rgba(255, 255, 255, 0.3) inset;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .chapter-lesson-info {
+            font-size: 12px;
+            font-weight: 500;
+            opacity: 0.9;
+            text-transform: none;
+            letter-spacing: 0.3px;
+            margin-top: 2px;
+        }
+        
+        .keep-learning-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.4),
+                transparent
+            );
+            animation: shine 3s ease-in-out infinite;
+            animation-delay: 1s;
+        }
+        
+        @keyframes shine {
+            0% {
+                left: -100%;
+            }
+            50% {
+                left: 100%;
+            }
+            100% {
+                left: 100%;
+            }
+        }
+        
+        .keep-learning-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 
+                0 8px 28px rgba(255, 215, 0, 0.5),
+                0 0 0 1px rgba(255, 255, 255, 0.4) inset;
+        }
+        
+        .keep-learning-btn:active {
+            transform: translateY(-1px);
+            transition: all 0.1s ease;
+        }
+        
+        .level-text {
+            color: #666;
+            margin-bottom: 12px;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #E0E0E0;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: #00C896;
+            width: 65%;
+            border-radius: 4px;
+        }
+        
+        .goal-card h3 {
+            margin-bottom: 16px;
+            color: #1A1A1A;
+        }
+        
+        .goal-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        
+        .goal-item span {
+            color: #666;
+        }
+        
+        .goal-value {
+            font-weight: bold;
+            color: #1A1A1A;
+        }
+        
+        .continue-btn {
+            background: #2E5BFF;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: bold;
+            width: 100%;
+            margin-top: 16px;
+            cursor: pointer;
+        }
+        
+        .quick-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 8px;
+        }
+        
+        .action-btn {
+            background: rgba(46, 91, 255, 0.1);
+            border: none;
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+            cursor: pointer;
+            color: #1A1A1A;
+        }
+        
+        .action-icon {
+            width: 48px;
+            height: 48px;
+            background: #2E5BFF;
+            border-radius: 50%;
+            margin: 0 auto 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+        }
+        
+        .action-title {
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+        
+        .action-subtitle {
+            font-size: 12px;
+            color: #666;
+        }
+        
+        .stats-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 16px;
+            margin-top: 16px;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(46, 91, 255, 0.1);
+            border-radius: 50%;
+            margin: 0 auto 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #2E5BFF;
+        }
+        
+        .stat-value {
+            font-weight: bold;
+            font-size: 18px;
+            color: #1A1A1A;
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            color: #666;
+        }
+        
+        /* Animation effects */
+        .button-pressed {
+            transform: scale(0.95);
+            transition: transform 0.1s ease;
+        }
+        
+        .coin-animation {
+            animation: coinBounce 0.5s ease;
+        }
+        
+        @keyframes coinBounce {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+        
+        .progress-animation {
+            transition: width 0.3s ease;
+        }
+        
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+        }
+        
+        .modal-content {
+            background: white;
+            margin: 20% auto;
+            padding: 20px;
+            border-radius: 16px;
+            width: 80%;
+            max-width: 300px;
+            text-align: center;
+            color: #1A1A1A;
+        }
+        
+        .close-btn {
+            background: #2E5BFF;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            margin-top: 16px;
+            cursor: pointer;
+        }
+        
+        /* Navigation styles */
+        .page {
+            display: none;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        .back-button {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .learning-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            padding: 16px;
+        }
+        
+        .learning-item {
+            background: white;
+            border-radius: 12px;
+            padding: 16px;
+            color: #1A1A1A;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+            position: relative;
+            opacity: 1;
+        }
+        
+        .learning-item:hover {
+            transform: translateY(-2px);
+        }
+        
+        .learning-item.locked {
+            opacity: 0.5;
+            cursor: not-allowed;
+            background: #f0f0f0;
+        }
+        
+        .learning-item.completed {
+            background: linear-gradient(135deg, #00C896, #4DDBB8);
+            color: white;
+        }
+        
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        
+        .item-title {
+            font-weight: bold;
+            font-size: 16px;
+        }
+        
+        .item-subtitle {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 8px;
+        }
+        
+        .learning-item.completed .item-subtitle {
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .item-progress {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+        }
+        
+        .status-icon {
+            font-size: 20px;
+        }
+        
+        .progress-mini {
+            width: 60px;
+            height: 4px;
+            background: #E0E0E0;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        
+        .progress-mini-fill {
+            height: 100%;
+            background: #2E5BFF;
+            border-radius: 2px;
+        }
+        
+        .learning-item.completed .progress-mini {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        .learning-item.completed .progress-mini-fill {
+            background: white;
+        }
+        
+        /* Lesson Content Page Styles */
+        .lesson-progress-header {
+            flex: 1;
+            text-align: center;
+            margin: 0 16px;
+        }
+        
+        .lesson-progress-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 3px;
+            margin-top: 4px;
+            overflow: hidden;
+        }
+        
+        .lesson-progress-fill {
+            height: 100%;
+            background: #FFD700;
+            border-radius: 3px;
+            transition: width 0.3s ease;
+            width: 0%;
+        }
+        
+        /* Review Games Styles */
+        .games-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        
+        .game-card {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border: 2px solid #dee2e6;
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #1A1A1A;
+        }
+        
+        .game-card:hover {
+            transform: translateY(-2px);
+            border-color: #2E5BFF;
+            box-shadow: 0 6px 20px rgba(46, 91, 255, 0.15);
+        }
+        
+        .game-icon {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+        
+        .game-title {
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 4px;
+            color: #1A1A1A;
+        }
+        
+        .game-subtitle {
+            font-size: 11px;
+            color: #666;
+        }
+        
+        /* Lesson Content Components */
+        .lesson-step {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .lesson-step h3 {
+            color: #1A1A1A;
+            margin-bottom: 16px;
+            font-size: 20px;
+        }
+        
+        .lesson-step p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+        
+        .interactive-element {
+            background: #f8f9fa;
+            border: 2px dashed #dee2e6;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            margin: 16px 0;
+        }
+        
+        .quiz-option {
+            background: #f8f9fa;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin: 8px 0;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .quiz-option:hover {
+            border-color: #2E5BFF;
+            background: #e3f2fd;
+        }
+        
+        .quiz-option.correct {
+            border-color: #00C896;
+            background: #e8f5e8;
+            color: #00C896;
+        }
+        
+        .quiz-option.incorrect {
+            border-color: #ff4444;
+            background: #ffebee;
+            color: #ff4444;
+        }
+        
+        .lesson-navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 24px;
+            padding: 16px 0;
+        }
+        
+        .lesson-btn {
+            background: #2E5BFF;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .lesson-btn:hover {
+            background: #1a4aff;
+            transform: translateY(-1px);
+        }
+        
+        .lesson-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .lesson-btn.next {
+            background: linear-gradient(145deg, #FFD700 0%, #FFA500 100%);
+        }
+        
+        .lesson-btn.next:hover {
+            background: linear-gradient(145deg, #ffcc00 0%, #ff9500 100%);
+        }
+        
+        /* Learning Path Overview Styles */
+        .current-module-card {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border: 2px solid #dee2e6;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+        
+        .module-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        
+        .module-title {
+            font-weight: bold;
+            font-size: 16px;
+            color: #1A1A1A;
+        }
+        
+        .module-progress {
+            font-size: 12px;
+            color: #666;
+            margin-top: 2px;
+        }
+        
+        .module-badge {
+            background: #2E5BFF;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        .module-progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #dee2e6;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .module-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #2E5BFF, #6B85FF);
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+        
+        .chapters-preview {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+        
+        .chapter-preview {
+            background: #f8f9fa;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            padding: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .chapter-preview:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .chapter-preview.completed {
+            border-color: #00C896;
+            background: linear-gradient(135deg, #e8f5e8, #d4edd4);
+        }
+        
+        .chapter-preview.current {
+            border-color: #2E5BFF;
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+        }
+        
+        .chapter-preview.locked {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        .chapter-preview.locked:hover {
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .chapter-icon {
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+        
+        .chapter-info {
+            flex: 1;
+        }
+        
+        .chapter-title {
+            font-weight: bold;
+            font-size: 13px;
+            color: #1A1A1A;
+        }
+        
+        .chapter-subtitle {
+            font-size: 11px;
+            color: #666;
+            margin-top: 2px;
+        }
+        
+        .chapter-progress-mini {
+            font-size: 10px;
+            color: #2E5BFF;
+            font-weight: bold;
+            margin-top: 4px;
+        }
+        
+        .quick-navigation {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .nav-btn {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .nav-btn.primary {
+            background: #2E5BFF;
+            color: white;
+        }
+        
+        .nav-btn.primary:hover {
+            background: #1a4aff;
+            transform: translateY(-1px);
+        }
+        
+        .nav-btn.secondary {
+            background: #f8f9fa;
+            color: #1A1A1A;
+            border: 2px solid #dee2e6;
+        }
+        
+        .nav-btn.secondary:hover {
+            border-color: #2E5BFF;
+            background: #e3f2fd;
+        }
+        
+        .nav-icon {
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Home Page -->
+        <div id="homePage" class="page active">
+            <!-- Top Bar -->
+            <div class="top-bar">
+                <h1 class="app-title">GoldBrain</h1>
+                <div class="level-coin-display" id="levelCoinDisplay">
+                    <span class="level-badge">Level <span id="currentLevel">1</span></span>
+                    <img src="coin.svg" alt="Gold Coin" class="coin-icon-small"> <span id="coinCount">100</span>
+                </div>
+            </div>
+            
+            <!-- Content -->
+            <div class="content">
+                <!-- Coin & Level Card -->
+                <div class="card coin-level-card">
+                    <!-- Coin Display Section -->
+                    <div class="coin-showcase">
+                        <div class="coin-row">
+                            <div class="coin-icon">
+                                <img src="coin.svg" alt="Gold Coin" class="coin-svg">
+                            </div>
+                            <div class="coin-info">
+                                <div class="coin-amount" id="coinDisplayLarge">150</div>
+                                <div class="coin-label">Gold Coins</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Level Progress Bar -->
+                    <div class="level-progress-wrapper">
+                        <div class="level-labels">
+                            <span class="level-start">Level <span id="levelDisplayLarge">1</span></span>
+                            <span class="level-end">Level <span id="nextLevelNumber">2</span></span>
+                        </div>
+                        <div class="progress-rail">
+                            <div class="progress-fill" id="levelProgressFill"></div>
+                            <div class="progress-indicator" id="currentPosition">
+                                <div class="indicator-glow"></div>
+                                <div class="indicator-core"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Action Button -->
+                    <div class="learning-progress-info">
+                        <div class="module-info">Module 2: Business Communication</div>
+                        <button class="keep-learning-btn" onclick="startCurrentLesson()">
+                            Keep Learning!
+                            <div class="chapter-lesson-info">Chapter 3, Lesson 5</div>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Review Games Section -->
+                <div class="card">
+                    <h3 style="margin-bottom: 16px; color: #1A1A1A;">🎮 Review Games</h3>
+                    <div class="games-grid">
+                        <div class="game-card" onclick="startGame('word-match')">
+                            <div class="game-icon">🎯</div>
+                            <div class="game-title">Word Match</div>
+                            <div class="game-subtitle">Match business terms</div>
+                        </div>
+                        <div class="game-card" onclick="startGame('sentence-builder')">
+                            <div class="game-icon">🔧</div>
+                            <div class="game-title">Sentence Builder</div>
+                            <div class="game-subtitle">Build professional emails</div>
+                        </div>
+                        <div class="game-card" onclick="startGame('conversation-practice')">
+                            <div class="game-icon">💬</div>
+                            <div class="game-title">Conversation</div>
+                            <div class="game-subtitle">Practice dialogues</div>
+                        </div>
+                        <div class="game-card" onclick="startGame('quick-quiz')">
+                            <div class="game-icon">⚡</div>
+                            <div class="game-title">Quick Quiz</div>
+                            <div class="game-subtitle">Rapid fire questions</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Daily Bonuses Card -->
+                <div class="card bonus-section">
+                    <h3>💰 Daily Bonuses</h3>
+                    <div class="bonus-item">
+                        <div>
+                            <div style="font-weight: bold;">Complete 3 Lessons</div>
+                            <div style="font-size: 12px; opacity: 0.8;">Daily goal bonus</div>
+                        </div>
+                        <div class="bonus-reward" id="lessonBonusStatus">+100 <img src="coin.svg" alt="Gold Coin" class="coin-icon-tiny"></div>
+                    </div>
+                    <div class="bonus-item">
+                        <div>
+                            <div style="font-weight: bold;">Study 15+ Minutes</div>
+                            <div style="font-size: 12px; opacity: 0.8;">Time commitment bonus</div>
+                        </div>
+                        <div class="bonus-reward" id="timeBonusStatus">+50 <img src="coin.svg" alt="Gold Coin" class="coin-icon-tiny"></div>
+                    </div>
+                </div>
+                
+                <!-- Learning Progress Overview -->
+                <div class="card">
+                    <h3 style="margin-bottom: 16px; color: #1A1A1A;">📚 Your Learning Path</h3>
+                    
+                    <!-- Current Module -->
+                    <div class="current-module-card">
+                        <div class="module-header">
+                            <div class="module-info">
+                                <div class="module-title">Module 2: Business Communication</div>
+                                <div class="module-progress">6 of 9 chapters completed</div>
+                            </div>
+                            <div class="module-badge">67%</div>
+                        </div>
+                        <div class="module-progress-bar">
+                            <div class="module-progress-fill" style="width: 67%;"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Chapters Preview -->
+                    <div class="chapters-preview">
+                        <div class="chapter-preview completed" onclick="showModules()">
+                            <div class="chapter-icon">✅</div>
+                            <div class="chapter-info">
+                                <div class="chapter-title">Chapter 1</div>
+                                <div class="chapter-subtitle">Email Basics</div>
+                            </div>
+                        </div>
+                        <div class="chapter-preview completed" onclick="showModules()">
+                            <div class="chapter-icon">✅</div>
+                            <div class="chapter-info">
+                                <div class="chapter-title">Chapter 2</div>
+                                <div class="chapter-subtitle">Phone Calls</div>
+                            </div>
+                        </div>
+                        <div class="chapter-preview current" onclick="showModules()">
+                            <div class="chapter-icon">📖</div>
+                            <div class="chapter-info">
+                                <div class="chapter-title">Chapter 3</div>
+                                <div class="chapter-subtitle">Meetings</div>
+                            </div>
+                            <div class="chapter-progress-mini">5/9 lessons</div>
+                        </div>
+                        <div class="chapter-preview locked">
+                            <div class="chapter-icon">🔒</div>
+                            <div class="chapter-info">
+                                <div class="chapter-title">Chapter 4</div>
+                                <div class="chapter-subtitle">Presentations</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Actions -->
+                    <div class="quick-navigation">
+                        <button class="nav-btn primary" onclick="showModules()">
+                            <span class="nav-icon">🗺️</span>
+                            <span>View Full Map</span>
+                        </button>
+                        <button class="nav-btn secondary" onclick="showStats()">
+                            <span class="nav-icon">📊</span>
+                            <span>Statistics</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Modules Page -->
+        <div id="modulesPage" class="page">
+            <div class="top-bar">
+                <h1 class="app-title">GoldBrain - Modules</h1>
+                <div class="coins-badge" id="coinsDisplay2">
+                    <img src="coin.svg" alt="Gold Coin" class="coin-icon-small"> <span id="coinCount2">100</span>
+                </div>
+            </div>
+            <button class="back-button" onclick="showHome()">
+                ← Back to Home
+            </button>
+            <div class="learning-grid" id="modulesGrid">
+                <!-- Modules will be populated by JavaScript -->
+            </div>
+        </div>
+        
+        <!-- Chapters Page -->
+        <div id="chaptersPage" class="page">
+            <div class="top-bar">
+                <h1 class="app-title" id="chaptersTitle">Chapters</h1>
+                <div class="coins-badge" id="coinsDisplay3">
+                    <img src="coin.svg" alt="Gold Coin" class="coin-icon-small"> <span id="coinCount3">100</span>
+                </div>
+            </div>
+            <button class="back-button" onclick="goBackToModules()">
+                ← Back to Modules
+            </button>
+            <div class="learning-grid" id="chaptersGrid">
+                <!-- Chapters will be populated by JavaScript -->
+            </div>
+        </div>
+        
+        <!-- Lessons Page -->
+        <div id="lessonsPage" class="page">
+            <div class="top-bar">
+                <h1 class="app-title" id="lessonsTitle">Lessons</h1>
+                <div class="coins-badge" id="coinsDisplay4">
+                    <img src="coin.svg" alt="Gold Coin" class="coin-icon-small"> <span id="coinCount4">100</span>
+                </div>
+            </div>
+            <button class="back-button" onclick="goBackToChapters()">
+                ← Back to Chapters
+            </button>
+            <div class="learning-grid" id="lessonsGrid">
+                <!-- Lessons will be populated by JavaScript -->
+            </div>
+        </div>
+        
+        <!-- Lesson Content Page -->
+        <div id="lessonContentPage" class="page">
+            <div class="top-bar">
+                <button class="back-button" onclick="showHome()" style="background: rgba(255,255,255,0.2); color: white; border: none; padding: 8px 12px; border-radius: 8px; cursor: pointer;">
+                    ← Back to Home
+                </button>
+                <div class="lesson-progress-header">
+                    <div id="lessonTitle">Lesson Title</div>
+                    <div class="lesson-progress-bar">
+                        <div class="lesson-progress-fill" id="lessonProgressFill"></div>
+                    </div>
+                </div>
+                <div class="level-coin-display">
+                    <div class="level-badge">Lv. <span id="coinCount5">1</span></div>
+                    <img src="coin.svg" alt="Gold Coin" class="coin-icon-small"> <span id="coinCount6">150</span>
+                </div>
+            </div>
+            
+            <div class="content">
+                <div id="lessonContent">
+                    <!-- Lesson content will be dynamically loaded -->
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal for interactions -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <h3 id="modalTitle">Title</h3>
+            <p id="modalMessage">Message</p>
+            <button class="close-btn" onclick="closeModal()">Close</button>
+        </div>
+    </div>
+    
+    <script>
+        // App state
+        let appState = {
+            coins: 150,
+            lessonsCompleted: 0,
+            minutesCompleted: 0,
+            totalLessons: 0,
+            currentStreak: 0,
+            totalTime: 0,
+            completedLessons: [], // Array of completed lesson IDs
+            currentModule: null,
+            currentChapter: null,
+            currentLessonId: null,
+            currentLessonStep: 0,
+            lessonScore: 0,
+            currentQuestionIndex: 0,
+            quizAnswers: [],
+            currentLesson: null
+        };
+        
+        // Level calculation based on coins
+        function calculateLevel(coins) {
+            // Every 500 coins = 1 level
+            return Math.floor(coins / 500) + 1;
+        }
+        
+        function getCoinsToNextLevel(coins) {
+            const currentLevel = calculateLevel(coins);
+            const nextLevelCoins = currentLevel * 500;
+            return nextLevelCoins - coins;
+        }
+        
+        function updateCoinAndLevelDisplays() {
+            const level = calculateLevel(appState.coins);
+            const coinsToNext = getCoinsToNextLevel(appState.coins);
+            const nextLevel = level + 1;
+            
+            // Calculate progress percentage to next level
+            const currentLevelStart = (level - 1) * 500;
+            const progressInCurrentLevel = appState.coins - currentLevelStart;
+            const progressPercentage = (progressInCurrentLevel / 500) * 100;
+            
+            // Update all coin displays
+            document.getElementById('coinCount').textContent = appState.coins;
+            if (document.getElementById('coinDisplayLarge')) {
+                document.getElementById('coinDisplayLarge').textContent = appState.coins;
+            }
+            if (document.getElementById('currentLevel')) {
+                document.getElementById('currentLevel').textContent = level;
+            }
+            if (document.getElementById('levelDisplayLarge')) {
+                document.getElementById('levelDisplayLarge').textContent = level;
+            }
+            if (document.getElementById('coinsToNextLevel')) {
+                document.getElementById('coinsToNextLevel').textContent = coinsToNext;
+            }
+            if (document.getElementById('nextLevelNumber')) {
+                document.getElementById('nextLevelNumber').textContent = nextLevel;
+            }
+            if (document.getElementById('levelProgressFill')) {
+                document.getElementById('levelProgressFill').style.width = progressPercentage + '%';
+            }
+            
+            // Position the current indicator
+            if (document.getElementById('currentPosition')) {
+                document.getElementById('currentPosition').style.left = progressPercentage + '%';
+            }
+            
+            // Update all other coin displays on different pages
+            ['coinCount2', 'coinCount3', 'coinCount4'].forEach(id => {
+                const element = document.getElementById(id);
+                if (element) element.textContent = appState.coins;
+            });
+        }
+        
+        // Learning content structure
+        const modules = [
+            { id: 1, title: "Business Basics", description: "Foundation of business English", icon: "🏢" },
+            { id: 2, title: "Meeting English", description: "Professional meeting communication", icon: "🤝" },
+            { id: 3, title: "Email Communication", description: "Business email writing", icon: "📧" },
+            { id: 4, title: "Presentation Skills", description: "Public speaking in business", icon: "📊" },
+            { id: 5, title: "Negotiation", description: "Business negotiation tactics", icon: "🤝" },
+            { id: 6, title: "Customer Service", description: "Client communication skills", icon: "👥" },
+            { id: 7, title: "Sales & Marketing", description: "Selling and promotion", icon: "📈" },
+            { id: 8, title: "Financial English", description: "Money and banking terms", icon: "💰" },
+            { id: 9, title: "International Business", description: "Global business practices", icon: "🌍" }
+        ];
+        
+        const chapters = {
+            1: [
+                { id: 11, title: "Greetings & Introductions", description: "Professional first impressions" },
+                { id: 12, title: "Office Vocabulary", description: "Common workplace terms" },
+                { id: 13, title: "Making Appointments", description: "Scheduling meetings" },
+                { id: 14, title: "Phone Etiquette", description: "Professional phone calls" },
+                { id: 15, title: "Small Talk", description: "Casual workplace conversation" },
+                { id: 16, title: "Asking for Help", description: "Requesting assistance politely" },
+                { id: 17, title: "Giving Instructions", description: "Clear task delegation" },
+                { id: 18, title: "Office Supplies", description: "Workplace equipment vocabulary" },
+                { id: 19, title: "Time Management", description: "Discussing schedules and deadlines" }
+            ]
+            // Other modules would have similar structure
+        };
+        
+        // Generate lessons for a chapter
+        function getLessonsForChapter(chapterId) {
+            const baseId = chapterId * 100;
+            return Array.from({ length: 9 }, (_, i) => ({
+                id: baseId + i + 1,
+                title: `Lesson ${i + 1}`,
+                description: `Practice exercises for this topic`,
+                duration: "5 min"
+            }));
+        }
+        
+        // Navigation functions
+        function showHome() {
+            hideAllPages();
+            document.getElementById('homePage').classList.add('active');
+        }
+        
+        function showModules() {
+            hideAllPages();
+            document.getElementById('modulesPage').classList.add('active');
+            renderModules();
+            updateCoinDisplays();
+        }
+        
+        function showChapters(moduleId) {
+            hideAllPages();
+            // If moduleId is not provided, use the current module
+            if (moduleId) {
+                appState.currentModule = moduleId;
+            }
+            const module = modules.find(m => m.id === appState.currentModule);
+            if (module) {
+                document.getElementById('chaptersTitle').textContent = `${module.title} - Chapters`;
+            }
+            document.getElementById('chaptersPage').classList.add('active');
+            renderChapters(appState.currentModule);
+            updateCoinDisplays();
+        }
+        
+        function showLessons(chapterId) {
+            hideAllPages();
+            // If chapterId is not provided, use the current chapter
+            if (chapterId) {
+                appState.currentChapter = chapterId;
+            }
+            const moduleId = appState.currentModule;
+            const module = modules.find(m => m.id === moduleId);
+            const chapter = chapters[moduleId]?.find(c => c.id === appState.currentChapter) || { title: `Chapter ${appState.currentChapter}` };
+            document.getElementById('lessonsTitle').textContent = `${chapter.title} - Lessons`;
+            document.getElementById('lessonsPage').classList.add('active');
+            renderLessons(appState.currentChapter);
+            updateCoinDisplays();
+        }
+        
+        function hideAllPages() {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+        }
+        
+        // Back navigation functions
+        function goBackToModules() {
+            showModules();
+        }
+        
+        function goBackToChapters() {
+            if (appState.currentModule) {
+                showChapters();
+            } else {
+                showModules();
+            }
+        }
+        
+        // Render functions
+        function renderModules() {
+            const grid = document.getElementById('modulesGrid');
+            grid.innerHTML = '';
+            
+            modules.forEach((module, index) => {
+                const isUnlocked = index === 0 || isModuleUnlocked(module.id);
+                const completedLessons = getCompletedLessonsInModule(module.id);
+                const totalLessons = 81; // 9 chapters × 9 lessons
+                const progress = totalLessons > 0 ? (completedLessons / totalLessons) * 100 : 0;
+                const isCompleted = completedLessons >= totalLessons;
+                
+                const moduleEl = document.createElement('div');
+                moduleEl.className = `learning-item ${isUnlocked ? '' : 'locked'} ${isCompleted ? 'completed' : ''}`;
+                moduleEl.onclick = isUnlocked ? () => showChapters(module.id) : null;
+                
+                moduleEl.innerHTML = `
+                    <div class="item-header">
+                        <div class="item-title">${module.icon} ${module.title}</div>
+                        <div class="status-icon">${isCompleted ? '✅' : isUnlocked ? '🔓' : '🔒'}</div>
+                    </div>
+                    <div class="item-subtitle">${module.description}</div>
+                    <div class="item-progress">
+                        <span>${completedLessons}/${totalLessons} lessons</span>
+                        <div class="progress-mini">
+                            <div class="progress-mini-fill" style="width: ${progress}%"></div>
+                        </div>
+                    </div>
+                `;
+                
+                grid.appendChild(moduleEl);
+            });
+        }
+        
+        function renderChapters(moduleId) {
+            const grid = document.getElementById('chaptersGrid');
+            grid.innerHTML = '';
+            
+            const moduleChapters = chapters[moduleId] || Array.from({ length: 9 }, (_, i) => ({
+                id: moduleId * 10 + i + 1,
+                title: `Chapter ${i + 1}`,
+                description: `Chapter ${i + 1} content`
+            }));
+            
+            moduleChapters.forEach((chapter, index) => {
+                const isUnlocked = index === 0 || isChapterUnlocked(chapter.id);
+                const completedLessons = getCompletedLessonsInChapter(chapter.id);
+                const totalLessons = 9;
+                const progress = totalLessons > 0 ? (completedLessons / totalLessons) * 100 : 0;
+                const isCompleted = completedLessons >= totalLessons;
+                
+                const chapterEl = document.createElement('div');
+                chapterEl.className = `learning-item ${isUnlocked ? '' : 'locked'} ${isCompleted ? 'completed' : ''}`;
+                chapterEl.onclick = isUnlocked ? () => showLessons(chapter.id) : null;
+                
+                chapterEl.innerHTML = `
+                    <div class="item-header">
+                        <div class="item-title">📚 ${chapter.title}</div>
+                        <div class="status-icon">${isCompleted ? '✅' : isUnlocked ? '🔓' : '🔒'}</div>
+                    </div>
+                    <div class="item-subtitle">${chapter.description}</div>
+                    <div class="item-progress">
+                        <span>${completedLessons}/${totalLessons} lessons</span>
+                        <div class="progress-mini">
+                            <div class="progress-mini-fill" style="width: ${progress}%"></div>
+                        </div>
+                    </div>
+                `;
+                
+                grid.appendChild(chapterEl);
+            });
+        }
+        
+        function renderLessons(chapterId) {
+            const grid = document.getElementById('lessonsGrid');
+            grid.innerHTML = '';
+            
+            const lessons = getLessonsForChapter(chapterId);
+            
+            lessons.forEach((lesson, index) => {
+                const isUnlocked = index === 0 || isLessonUnlocked(lesson.id);
+                const isCompleted = appState.completedLessons.includes(lesson.id);
+                
+                const lessonEl = document.createElement('div');
+                lessonEl.className = `learning-item ${isUnlocked ? '' : 'locked'} ${isCompleted ? 'completed' : ''}`;
+                lessonEl.onclick = isUnlocked ? () => startLessonById(lesson.id) : null;
+                
+                lessonEl.innerHTML = `
+                    <div class="item-header">
+                        <div class="item-title">📖 ${lesson.title}</div>
+                        <div class="status-icon">${isCompleted ? '✅' : isUnlocked ? '▶️' : '🔒'}</div>
+                    </div>
+                    <div class="item-subtitle">${lesson.description}</div>
+                    <div class="item-progress">
+                        <span>${lesson.duration}</span>
+                        <div class="progress-mini">
+                            <div class="progress-mini-fill" style="width: ${isCompleted ? 100 : 0}%"></div>
+                        </div>
+                    </div>
+                `;
+                
+                grid.appendChild(lessonEl);
+            });
+        }
+        
+        // Progression logic
+        function isModuleUnlocked(moduleId) {
+            if (moduleId === 1) return true;
+            const prevModuleId = moduleId - 1;
+            return getCompletedLessonsInModule(prevModuleId) >= 81;
+        }
+        
+        function isChapterUnlocked(chapterId) {
+            const moduleChapters = chapters[appState.currentModule] || [];
+            const chapterIndex = moduleChapters.findIndex(c => c.id === chapterId);
+            if (chapterIndex === 0) return true;
+            const prevChapter = moduleChapters[chapterIndex - 1];
+            return prevChapter ? getCompletedLessonsInChapter(prevChapter.id) >= 9 : false;
+        }
+        
+        function isLessonUnlocked(lessonId) {
+            const lessons = getLessonsForChapter(appState.currentChapter);
+            const lessonIndex = lessons.findIndex(l => l.id === lessonId);
+            if (lessonIndex === 0) return true;
+            const prevLesson = lessons[lessonIndex - 1];
+            return prevLesson ? appState.completedLessons.includes(prevLesson.id) : false;
+        }
+        
+        function getCompletedLessonsInModule(moduleId) {
+            return appState.completedLessons.filter(lessonId => {
+                const moduleFromLessonId = Math.floor(lessonId / 10000);
+                return moduleFromLessonId === moduleId;
+            }).length;
+        }
+        
+        function getCompletedLessonsInChapter(chapterId) {
+            return appState.completedLessons.filter(lessonId => {
+                const chapterFromLessonId = Math.floor(lessonId / 100);
+                return chapterFromLessonId === chapterId;
+            }).length;
+        }
+        
+        // Load saved state from localStorage
+        function loadState() {
+            const saved = localStorage.getItem('bigbrainmm-state');
+            if (saved) {
+                appState = { ...appState, ...JSON.parse(saved) };
+                updateUI();
+            }
+        }
+        
+        // Save state to localStorage
+        function saveState() {
+            localStorage.setItem('bigbrainmm-state', JSON.stringify(appState));
+        }
+        
+        // Update UI elements
+        function updateUI() {
+            updateCoinDisplays();
+            document.getElementById('lessonsCompleted').textContent = appState.lessonsCompleted;
+            document.getElementById('minutesCompleted').textContent = appState.minutesCompleted;
+            document.getElementById('totalLessons').textContent = appState.totalLessons;
+            document.getElementById('currentStreak').textContent = appState.currentStreak;
+            document.getElementById('totalTime').textContent = appState.totalTime + 'm';
+            
+            // Update progress bars
+            const lessonProgress = (appState.lessonsCompleted / 3) * 100;
+            const timeProgress = (appState.minutesCompleted / 15) * 100;
+            
+            document.getElementById('lessonProgress').style.width = Math.min(lessonProgress, 100) + '%';
+            document.getElementById('timeProgress').style.width = Math.min(timeProgress, 100) + '%';
+            
+            // Update bonus status
+            const lessonBonusElement = document.getElementById('lessonBonusStatus');
+            const timeBonusElement = document.getElementById('timeBonusStatus');
+            
+            if (lessonBonusElement) {
+                if (appState.lessonsCompleted >= 3) {
+                    lessonBonusElement.innerHTML = '✅ +100 <img src="coin.svg" alt="Gold Coin" class="coin-icon-tiny">';
+                    lessonBonusElement.style.background = '#00C896';
+                } else {
+                    lessonBonusElement.innerHTML = '+100 <img src="coin.svg" alt="Gold Coin" class="coin-icon-tiny">';
+                    lessonBonusElement.style.background = '#FFD700';
+                }
+            }
+            
+            if (timeBonusElement) {
+                if (appState.minutesCompleted >= 15) {
+                    timeBonusElement.innerHTML = '✅ +50 <img src="coin.svg" alt="Gold Coin" class="coin-icon-tiny">';
+                    timeBonusElement.style.background = '#00C896';
+                } else {
+                    timeBonusElement.innerHTML = '+50 <img src="coin.svg" alt="Gold Coin" class="coin-icon-tiny">';
+                    timeBonusElement.style.background = '#FFD700';
+                }
+            }
+        }
+        
+        function updateCoinDisplays() {
+            updateCoinAndLevelDisplays();
+        }
+        
+        // Start learning simulation
+        function startLearning() {
+            // Find the next available lesson
+            const nextLesson = findNextAvailableLesson();
+            if (nextLesson) {
+                startLessonById(nextLesson.id);
+            } else {
+                showModal('🎉 Congratulations!', 'You have completed all available lessons! Great job!');
+            }
+        }
+        
+        function startLessonById(lessonId) {
+            console.log('Starting lesson with ID:', lessonId);
+            
+            // Load the lesson content page
+            showPage('lessonContentPage');
+            
+            // Add a small delay to ensure DOM is ready
+            setTimeout(() => {
+                const lesson = findLessonById(lessonId);
+                console.log('Found lesson:', lesson);
+                
+                appState.currentLessonId = lessonId;
+                appState.currentLesson = lesson;
+                appState.currentLessonStep = 0;
+                appState.lessonScore = 0;
+                
+                // Update lesson title
+                const titleElement = document.getElementById('lessonTitle');
+                if (titleElement) {
+                    titleElement.textContent = lesson.title;
+                    console.log('Updated title to:', lesson.title);
+                } else {
+                    console.error('Title element not found!');
+                }
+                
+                // Update coin displays
+                updateCoinDisplays();
+                
+                // Add a test to make sure content element exists
+                const contentElement = document.getElementById('lessonContent');
+                if (contentElement) {
+                    console.log('Content element found, starting lesson sequence');
+                    startLessonSequence(lesson);
+                } else {
+                    console.error('Lesson content element not found!');
+                    // Force create content for testing
+                    const content = document.querySelector('#lessonContentPage .content');
+                    if (content) {
+                        content.innerHTML = `
+                            <div id="lessonContent">
+                                <div class="lesson-step">
+                                    <h3>🎯 Test Lesson Content</h3>
+                                    <p>This is a test to see if content appears. Lesson ID: ${lessonId}</p>
+                                    <button onclick="alert('Button works!')">Test Button</button>
+                                </div>
+                            </div>
+                        `;
+                    }
+                }
+            }, 100);
+        }
+        
+        function findLessonById(lessonId) {
+            console.log('Finding lesson by ID:', lessonId);
+            
+            // For now, always return a complete lesson object with content
+            const lessonContent = generateLessonContent(lessonId);
+            const lesson = {
+                id: lessonId,
+                title: `Business English Lesson ${lessonId}`,
+                content: lessonContent
+            };
+            
+            console.log('Generated lesson:', lesson);
+            return lesson;
+        }
+        
+        function generateLessonContent(lessonId) {
+            // Create comprehensive lesson content based on Chapter and Lesson
+            const moduleId = Math.floor(lessonId / 100) || 1;
+            const chapterId = Math.floor((lessonId % 100) / 10) || 1;
+            const lessonNumber = lessonId % 10 || 1;
+            
+            // Chapter 1, Lesson 1: Professional Greetings & Introductions
+            if (chapterId === 1 && lessonNumber === 1) {
+                return {
+                    interactive: {
+                        type: "vocabulary_introduction",
+                        title: "Professional Greetings & Introductions",
+                        content: [
+                            {
+                                word: "Good morning",
+                                myanmar: "မင်္ဂလာပါ (နံနက်)",
+                                pronunciation: "/ɡʊd ˈmɔːrnɪŋ/",
+                                example: "Good morning, Mr. Thant. How are you today?"
+                            },
+                            {
+                                word: "Pleased to meet you",
+                                myanmar: "သင့်ကိုတွေ့ရတာဝမ်းသာပါတယ်",
+                                pronunciation: "/pliːzd tuː miːt juː/",
+                                example: "I'm pleased to meet you, Ms. Khin."
+                            },
+                            {
+                                word: "Colleague",
+                                myanmar: "လုပ်ဖော်ကိုင်ဖက်",
+                                pronunciation: "/ˈkɒliːɡ/",
+                                example: "This is my colleague from the marketing department."
+                            },
+                            {
+                                word: "Business card",
+                                myanmar: "စီးပွားရေးကတ်",
+                                pronunciation: "/ˈbɪznəs kɑːrd/",
+                                example: "Here's my business card with my contact information."
+                            },
+                            {
+                                word: "Department",
+                                myanmar: "ဌာန",
+                                pronunciation: "/dɪˈpɑːrtmənt/",
+                                example: "I work in the finance department."
+                            },
+                            {
+                                word: "Position",
+                                myanmar: "ရာထူး",
+                                pronunciation: "/pəˈzɪʃən/",
+                                example: "My position is Marketing Manager."
+                            }
+                        ],
+                        context: "making professional introductions in Myanmar business settings"
+                    },
+                    game: {
+                        type: "scenario_practice",
+                        title: "Practice: First Business Meeting",
+                        scenarios: [
+                            {
+                                context: "You're meeting a new client from Yangon for the first time",
+                                situation: "Complete the professional greeting:",
+                                sentence: "_____, Mr. Kyaw. I'm Sarah from ABC Company.",
+                                options: ["Hey there", "Good morning", "What's up", "Hi buddy"],
+                                correct: 1,
+                                explanation: "Good morning is the most professional and appropriate greeting for business meetings."
+                            },
+                            {
+                                context: "Your colleague is introducing you to a visiting partner",
+                                situation: "Respond to the introduction:",
+                                sentence: "Nice to meet you too. I'm the _____ of this department.",
+                                options: ["boss", "manager", "guy in charge", "head person"],
+                                correct: 1,
+                                explanation: "Manager is the professional term for someone who leads a department."
+                            },
+                            {
+                                context: "Someone asks about your role in the company",
+                                situation: "Explain your job professionally:",
+                                sentence: "I work in the _____ department, handling client accounts.",
+                                options: ["money", "finance", "cash", "banking"],
+                                correct: 1,
+                                explanation: "Finance is the professional term for the department that handles money matters."
+                            }
+                        ],
+                        vocabulary: ["Good morning", "manager", "finance", "department"]
+                    },
+                    quiz: {
+                        type: "multiple_choice",
+                        title: "Quiz: Professional Greetings",
+                        questions: [
+                            {
+                                question: "What's the most appropriate greeting for a 9 AM business meeting in Myanmar?",
+                                options: ["Good morning", "Good afternoon", "Good evening", "Hello"],
+                                correct: 0,
+                                explanation: "Good morning is used before 12 PM and is the most professional choice."
+                            },
+                            {
+                                question: "When someone says 'Nice to meet you', the best response is:",
+                                options: ["Thanks", "Pleased to meet you too", "OK", "Same here"],
+                                correct: 1,
+                                explanation: "Pleased to meet you too is the most professional and complete response."
+                            },
+                            {
+                                question: "If you work in စီးပွားရေးဌာန, you work in the _____ department:",
+                                options: ["Marketing", "Business", "Sales", "Finance"],
+                                correct: 1,
+                                explanation: "စီးပွားရေး (business) + ဌာန (department) = Business department."
+                            },
+                            {
+                                question: "When introducing yourself professionally, you should mention your:",
+                                options: ["Age and salary", "Name and position", "Family details", "Personal hobbies"],
+                                correct: 1,
+                                explanation: "Professional introductions focus on name, position, and company."
+                            },
+                            {
+                                question: "What should you do when receiving a business card in Myanmar business culture?",
+                                options: ["Put it in your pocket immediately", "Receive with both hands and read it", "Throw it away", "Give it back"],
+                                correct: 1,
+                                explanation: "In Myanmar business culture, receive business cards respectfully with both hands and take time to read them."
+                            }
+                        ]
+                    }
+                };
+            }
+            
+            // Fallback content for other lessons (placeholder structure)
+            const topics = [
+                { 
+                    title: "Professional Email Greetings",
+                    vocabulary: ["Dear", "Sincerely", "Best regards", "Thank you"],
+                    scenario: "writing a formal business email"
+                },
+                {
+                    title: "Meeting Vocabulary", 
+                    vocabulary: ["Schedule", "Agenda", "Minutes", "Action items"],
+                    scenario: "organizing a business meeting"
+                },
+                {
+                    title: "Presentation Skills",
+                    vocabulary: ["Overview", "Objective", "Conclusion", "Questions"],
+                    scenario: "giving a business presentation"
+                }
+            ];
+            
+            const topic = topics[lessonId % topics.length];
+            
+            return {
+                interactive: {
+                    type: "vocabulary_introduction",
+                    title: `Learn: ${topic.title}`,
+                    content: topic.vocabulary,
+                    context: topic.scenario
+                },
+                game: {
+                    type: "scenario_practice",
+                    title: `Practice: ${topic.scenario}`,
+                    vocabulary: topic.vocabulary
+                },
+                quiz: {
+                    type: "multiple_choice",
+                    title: `Quiz: ${topic.title}`,
+                    questions: generateQuizQuestions(topic.vocabulary, topic.scenario)
+                }
+            };
+        }
+        
+        function generateQuizQuestions(vocabulary, scenario) {
+            return [
+                {
+                    question: `Which word is most appropriate for ${scenario}?`,
+                    options: [vocabulary[0], "Maybe", "Probably", "Sometimes"],
+                    correct: 0
+                },
+                {
+                    question: `What should you include in a ${scenario}?`,
+                    options: ["Random thoughts", vocabulary[1], "Personal stories", "Jokes"],
+                    correct: 1
+                }
+            ];
+        }
+        
+        function startLessonSequence(lesson) {
+            console.log('Starting lesson sequence:', lesson);
+            const steps = ['interactive', 'game', 'quiz'];
+            renderLessonStep(lesson, steps[appState.currentLessonStep]);
+        }
+        
+        function renderLessonStep(lesson, stepType) {
+            console.log('Rendering lesson step:', stepType, lesson);
+            const content = document.getElementById('lessonContent');
+            if (!content) {
+                console.error('Lesson content element not found!');
+                return;
+            }
+            
+            const step = lesson.content[stepType];
+            console.log('Step content:', step);
+            let progress = ((appState.currentLessonStep + 1) / 3) * 100;
+            
+            // Update progress bar
+            const progressFill = document.getElementById('lessonProgressFill');
+            if (progressFill) {
+                progressFill.style.width = progress + '%';
+            }
+            
+            switch(stepType) {
+                case 'interactive':
+                    content.innerHTML = renderInteractiveLesson(step);
+                    break;
+                case 'game':
+                    content.innerHTML = renderGameSection(step);
+                    break;
+                case 'quiz':
+                    content.innerHTML = renderQuizSection(step);
+                    break;
+                default:
+                    content.innerHTML = '<div class="lesson-step"><h3>Error: Unknown lesson step type</h3></div>';
+            }
+        }
+        
+        function renderInteractiveLesson(step) {
+            console.log('Rendering interactive lesson with step:', step);
+            
+            if (!step || (!step.content && !step.vocabulary)) {
+                return renderFallbackInteractiveLesson();
+            }
+            
+            // Handle new rich content structure
+            if (step.content && Array.isArray(step.content) && step.content[0] && typeof step.content[0] === 'object') {
+                return `
+                    <div class="lesson-step">
+                        <h3>📚 ${step.title}</h3>
+                        <p>In this lesson, you'll learn essential vocabulary for ${step.context}.</p>
+                        
+                        <div class="vocabulary-cards">
+                            ${step.content.map((item, index) => `
+                                <div class="vocab-card" onclick="playVocabAudio('${item.word || item}', '${item.example || ''}', '${item.myanmar || ''}')" style="
+                                    background: white;
+                                    border: 2px solid #dee2e6;
+                                    border-radius: 12px;
+                                    padding: 16px;
+                                    margin: 8px;
+                                    text-align: center;
+                                    cursor: pointer;
+                                    transition: all 0.2s ease;
+                                    display: inline-block;
+                                    min-width: 140px;
+                                    max-width: 160px;
+                                ">
+                                    <div style="font-size: 24px; margin-bottom: 8px;">�</div>
+                                    <div style="font-weight: bold; color: #1A1A1A; font-size: 14px; line-height: 1.2;">${item.word || item}</div>
+                                    ${item.myanmar ? `<div style="font-size: 11px; color: #2E5BFF; margin-top: 4px;">${item.myanmar}</div>` : ''}
+                                    ${item.pronunciation ? `<div style="font-size: 10px; color: #666; margin-top: 2px;">${item.pronunciation}</div>` : ''}
+                                    <div style="font-size: 11px; color: #666; margin-top: 6px;">Click to hear</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                        
+                        <div class="interactive-element">
+                            <p>💡 Tip: Click on each vocabulary word to hear the pronunciation and see example usage in Myanmar business context!</p>
+                        </div>
+                        
+                        <div class="lesson-navigation">
+                            <div></div>
+                            <button class="lesson-btn next" onclick="nextLessonStep()">Continue to Practice →</button>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            // Handle simple array content (fallback)
+            return renderFallbackInteractiveLesson();
+        }
+        
+        function renderFallbackInteractiveLesson() {
+            return `
+                <div class="lesson-step">
+                    <h3>📚 Welcome to Your Lesson!</h3>
+                    <p>This is a sample interactive lesson. Let's learn some business English vocabulary!</p>
+                    
+                    <div class="vocabulary-cards">
+                        <div class="vocab-card" onclick="playVocabAudio('Hello')" style="
+                            background: white;
+                            border: 2px solid #dee2e6;
+                            border-radius: 12px;
+                            padding: 16px;
+                            margin: 8px;
+                            text-align: center;
+                            cursor: pointer;
+                            transition: all 0.2s ease;
+                            display: inline-block;
+                            min-width: 120px;
+                        ">
+                            <div style="font-size: 24px; margin-bottom: 8px;">📝</div>
+                            <div style="font-weight: bold; color: #1A1A1A;">Hello</div>
+                            <div style="font-size: 12px; color: #666; margin-top: 4px;">Click to hear</div>
+                        </div>
+                        <div class="vocab-card" onclick="playVocabAudio('Meeting')" style="
+                            background: white;
+                            border: 2px solid #dee2e6;
+                            border-radius: 12px;
+                            padding: 16px;
+                            margin: 8px;
+                            text-align: center;
+                            cursor: pointer;
+                            transition: all 0.2s ease;
+                            display: inline-block;
+                            min-width: 120px;
+                        ">
+                            <div style="font-size: 24px; margin-bottom: 8px;">📝</div>
+                            <div style="font-weight: bold; color: #1A1A1A;">Meeting</div>
+                            <div style="font-size: 12px; color: #666; margin-top: 4px;">Click to hear</div>
+                        </div>
+                    </div>
+                    
+                    <div class="interactive-element">
+                        <p>💡 Tip: Click on each vocabulary word to hear the pronunciation and see example usage!</p>
+                    </div>
+                    
+                    <div class="lesson-navigation">
+                        <div></div>
+                        <button class="lesson-btn next" onclick="nextLessonStep()">Continue to Practice →</button>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function renderGameSection(step) {
+            console.log('Rendering game section with step:', step);
+            
+            // Handle new scenario structure
+            if (step && step.scenarios && Array.isArray(step.scenarios)) {
+                return `
+                    <div class="lesson-step">
+                        <h3>🎮 ${step.title || 'Business Scenarios Practice'}</h3>
+                        <p>${step.description || 'Practice using your new vocabulary in realistic business situations!'}</p>
+                        
+                        <div class="scenario-game">
+                            ${step.scenarios.map((scenario, index) => `
+                                <div class="scenario-card" style="
+                                    background: white;
+                                    border: 2px solid #dee2e6;
+                                    border-radius: 12px;
+                                    padding: 20px;
+                                    margin: 12px 0;
+                                    cursor: pointer;
+                                    transition: all 0.2s ease;
+                                " onclick="playScenario(${index}, '${scenario.situation}', '${scenario.response}')">
+                                    <div style="display: flex; align-items: center; margin-bottom: 12px;">
+                                        <div style="background: #E3F2FD; padding: 8px; border-radius: 8px; margin-right: 12px;">
+                                            ${scenario.emoji || '💼'}
+                                        </div>
+                                        <h4 style="margin: 0; color: #2E5BFF;">${scenario.situation}</h4>
+                                    </div>
+                                    <p style="color: #666; margin: 8px 0; font-size: 14px;">Click to practice this scenario</p>
+                                    <div style="background: #F8F9FA; padding: 10px; border-radius: 6px; border-left: 3px solid #00C896;">
+                                        <strong>Your response:</strong> "${scenario.response}"
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                        
+                        <div class="lesson-navigation">
+                            <button class="lesson-btn" onclick="prevLessonStep()">← Back to Vocabulary</button>
+                            <button class="lesson-btn next" onclick="nextLessonStep()">Continue to Quiz →</button>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            // Fallback to word practice game
+            const vocabulary = step && step.vocabulary ? step.vocabulary : ['Schedule', 'Meeting', 'Agenda', 'Email'];
+            
+            return `
+                <div class="lesson-step">
+                    <h3>🎮 ${step ? step.title : 'Practice Game'}</h3>
+                    <p>Now let's practice using these words in context!</p>
+                    
+                    <div class="game-content">
+                        <div class="scenario-box" style="
+                            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+                            border-radius: 12px;
+                            padding: 20px;
+                            margin: 16px 0;
+                            border-left: 4px solid #2E5BFF;
+                        ">
+                            <h4 style="color: #1A1A1A; margin-bottom: 12px;">📧 Scenario: Complete the Business Email</h4>
+                            <p style="color: #666;">Complete the sentence using the correct business vocabulary:</p>
+                            
+                            <div class="sentence-builder" style="
+                                background: white;
+                                border: 2px dashed #2E5BFF;
+                                border-radius: 8px;
+                                padding: 16px;
+                                margin-top: 12px;
+                                min-height: 60px;
+                                font-size: 16px;
+                                color: #1A1A1A;
+                            ">
+                                "I would like to _____ a meeting for next week."
+                            </div>
+                            
+                            <div class="word-options" style="margin-top: 16px;">
+                                ${vocabulary.map(word => `
+                                    <button class="word-option" onclick="selectWord('${word}')" style="
+                                        background: #f8f9fa;
+                                        border: 2px solid #dee2e6;
+                                        border-radius: 8px;
+                                        padding: 8px 16px;
+                                        margin: 4px;
+                                        cursor: pointer;
+                                        transition: all 0.2s ease;
+                                    ">${word}</button>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="lesson-navigation">
+                        <button class="lesson-btn" onclick="prevLessonStep()">← Back</button>
+                        <button class="lesson-btn next" onclick="nextLessonStep()" id="gameNextBtn" disabled>Continue to Quiz →</button>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function renderQuizSection(step) {
+            console.log('Rendering quiz section with step:', step);
+            appState.currentQuestionIndex = 0;
+            appState.quizAnswers = [];
+            
+            // Enhanced fallback questions with Myanmar context
+            const defaultQuestions = [
+                {
+                    question: "Which greeting is most appropriate for a business email?",
+                    questionMM: "လုပ်ငန်းအီးမေးလ်အတွက် ဘယ်နှုတ်ဆက်ခြင်းကို အသုံးပြုရမလဲ?",
+                    options: ["Dear Sir/Madam", "Hey!", "What's up?", "Yo!"],
+                    optionsMM: ["Dear Sir/Madam", "Hey!", "What's up?", "Yo!"],
+                    correct: 0,
+                    explanation: "Professional greetings like 'Dear Sir/Madam' show respect and maintain business etiquette.",
+                    explanationMM: "အသက်အရွယ်ကြီးသူများအား လေးစားမှုပြသောနှုတ်ဆက်ခြင်းများက လုပ်ငန်းဆိုင်ရာ ကောင်းမွန်သောဆက်ဆံရေးကို ပြသသည်။"
+                },
+                {
+                    question: "What should you include when scheduling a meeting?",
+                    questionMM: "အစည်းအဝေးတစ်ခုစီစဉ်ရာတွင် ဘာများပါဝင်ရမလဲ?",
+                    options: ["Date and time only", "Date, time, and agenda", "Just the location", "Nothing specific"],
+                    optionsMM: ["ရက်စွဲနှင့်အချိန်သာ", "ရက်စွဲ၊ အချိန်နှင့် အစီအစဉ်", "နေရာသာ", "သီးသန့်ဘာမှမပါ"],
+                    correct: 1,
+                    explanation: "Including date, time, and agenda helps participants prepare and makes meetings more effective.",
+                    explanationMM: "ရက်စွဲ၊ အချိန်နှင့် အစီအစဉ်ပါဝင်ခြင်းက ပါဝင်သူများအား ပြင်ဆင်ရာတွင် ကူညီပေးပြီး အစည်းအဝေးကို ပိုမိုထိရောက်စေသည်။"
+                }
+            ];
+            
+            // Use provided questions or enhanced defaults
+            const questions = (step && step.questions) ? step.questions : defaultQuestions;
+            appState.currentQuestions = questions;
+            
+            return `
+                <div class="lesson-step">
+                    <h3>📝 ${step ? step.title : 'Knowledge Quiz'}</h3>
+                    <p>Test your knowledge with this quick quiz! / သင်၏အသိပညာကို စစ်ဆေးကြည့်ပါ!</p>
+                    
+                    <div class="quiz-progress" style="
+                        background: #f8f9fa;
+                        border-radius: 8px;
+                        padding: 8px;
+                        margin: 16px 0;
+                        text-align: center;
+                    ">
+                        <span>Question <span id="currentQuestionNum">1</span> of ${questions.length}</span>
+                    </div>
+                    
+                    <div id="quizContainer">
+                        ${renderQuizQuestion(questions[0], 0)}
+                    </div>
+                    
+                    <div class="lesson-navigation">
+                        <button class="lesson-btn" onclick="prevLessonStep()">← Back</button>
+                        <button class="lesson-btn next" onclick="finishLesson()" id="quizNextBtn" disabled>Finish Lesson ✨</button>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function renderQuizQuestion(question, questionIndex) {
+            return `
+                <div class="quiz-question" style="margin: 20px 0;">
+                    <div class="question-content" style="
+                        background: white;
+                        border: 2px solid #dee2e6;
+                        border-radius: 12px;
+                        padding: 20px;
+                        margin-bottom: 16px;
+                    ">
+                        <h4 style="color: #1A1A1A; margin-bottom: 8px;">Question ${questionIndex + 1}:</h4>
+                        <p style="font-size: 16px; margin-bottom: 8px;">${question.question}</p>
+                        ${question.questionMM ? `<p style="font-size: 14px; color: #FF6B35; font-style: italic;">${question.questionMM}</p>` : ''}
+                    </div>
+                    
+                    <div class="quiz-options" style="display: grid; gap: 8px;">
+                        ${question.options.map((option, index) => `
+                            <div class="quiz-option" onclick="selectQuizAnswer(${questionIndex}, ${index})" style="
+                                background: white;
+                                border: 2px solid #dee2e6;
+                                border-radius: 8px;
+                                padding: 12px 16px;
+                                cursor: pointer;
+                                transition: all 0.2s ease;
+                                text-align: left;
+                            " onmouseover="this.style.background='#f8f9fa'" onmouseout="this.style.background='white'">
+                                <div style="font-weight: bold; margin-bottom: 4px;">${String.fromCharCode(65 + index)}. ${option}</div>
+                                ${question.optionsMM && question.optionsMM[index] ? `<div style="font-size: 12px; color: #666;">${question.optionsMM[index]}</div>` : ''}
+                            </div>
+                        `).join('')}
+                    </div>
+                    
+                    <div id="questionFeedback${questionIndex}" class="question-feedback" style="display: none; margin-top: 16px;"></div>
+                </div>
+            `;
+        }
+        
+        // Lesson interaction functions
+        function playVocabAudio(word, example = '', myanmar = '') {
+            console.log('Playing audio for:', word, example, myanmar);
+            
+            // Enhanced vocabulary card interaction
+            if (example || myanmar) {
+                const modalContent = `
+                    <div style="text-align: center; padding: 20px;">
+                        <h3 style="color: #2E5BFF; margin-bottom: 16px;">📚 ${word}</h3>
+                        ${myanmar ? `<p style="color: #FF6B35; font-size: 16px; margin-bottom: 12px;"><strong>Myanmar:</strong> ${myanmar}</p>` : ''}
+                        ${example ? `<p style="color: #666; font-style: italic; margin-bottom: 16px;"><strong>Example:</strong> ${example}</p>` : ''}
+                        <p style="color: #00C896; font-size: 14px;">🔊 Pronunciation practice coming soon!</p>
+                        <button onclick="closeModal()" style="
+                            background: #2E5BFF;
+                            color: white;
+                            border: none;
+                            padding: 10px 20px;
+                            border-radius: 8px;
+                            margin-top: 16px;
+                            cursor: pointer;
+                        ">Got it!</button>
+                    </div>
+                `;
+                showModalHTML('📢 ' + word, modalContent);
+            } else {
+                // Fallback to simple example
+                showModal('📢 ' + word, `Example: "${getExampleSentence(word)}"`);
+            }
+            
+            // Add visual feedback if event target exists
+            if (typeof event !== 'undefined' && event.target) {
+                event.target.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    event.target.style.transform = 'scale(1)';
+                }, 150);
+            }
+        }
+        
+        function getExampleSentence(word) {
+            const examples = {
+                "Dear": "Dear Mr. Johnson, I hope this email finds you well.",
+                "Schedule": "Let's schedule a meeting for next Tuesday at 2 PM.",
+                "Overview": "Here's an overview of our quarterly results.",
+                "Sincerely": "Sincerely, [Your name]"
+            };
+            return examples[word] || `Here's how to use "${word}" in business context.`;
+        }
+        
+        function playScenario(index, situation, response) {
+            console.log('Playing scenario:', index, situation, response);
+            
+            const modalContent = `
+                <div style="padding: 20px; text-align: center;">
+                    <h3 style="color: #2E5BFF; margin-bottom: 16px;">💼 Business Scenario Practice</h3>
+                    <div style="background: #F8F9FA; padding: 16px; border-radius: 8px; margin-bottom: 16px; text-align: left;">
+                        <h4 style="color: #FF6B35; margin-bottom: 8px;">Situation:</h4>
+                        <p style="margin: 0;">${situation}</p>
+                    </div>
+                    <div style="background: #E8F5E8; padding: 16px; border-radius: 8px; margin-bottom: 16px; text-align: left;">
+                        <h4 style="color: #00C896; margin-bottom: 8px;">Professional Response:</h4>
+                        <p style="margin: 0; font-style: italic;">"${response}"</p>
+                    </div>
+                    <p style="color: #666; font-size: 14px; margin-bottom: 16px;">Practice saying this response out loud!</p>
+                    <button onclick="closeModal()" style="
+                        background: #2E5BFF;
+                        color: white;
+                        border: none;
+                        padding: 12px 24px;
+                        border-radius: 8px;
+                        cursor: pointer;
+                    ">Got it! 👍</button>
+                </div>
+            `;
+            
+            showModalHTML('📞 Scenario Practice', modalContent);
+            
+            // Add visual feedback
+            if (typeof event !== 'undefined' && event.target) {
+                event.target.style.transform = 'scale(0.98)';
+                setTimeout(() => {
+                    event.target.style.transform = 'scale(1)';
+                }, 200);
+            }
+        }
+        
+        function selectWord(word) {
+            if (word === "Schedule") {
+                document.querySelector('.sentence-builder').innerHTML = `"I would like to <strong style="color: #00C896;">${word}</strong> a meeting for next week." ✅`;
+                document.getElementById('gameNextBtn').disabled = false;
+                document.getElementById('gameNextBtn').style.background = 'linear-gradient(145deg, #FFD700 0%, #FFA500 100%)';
+                appState.lessonScore += 10;
+            } else {
+                document.querySelector('.sentence-builder').innerHTML = `"I would like to <strong style="color: #ff4444;">${word}</strong> a meeting for next week." ❌ Try again!`;
+            }
+        }
+        
+        function selectQuizAnswer(questionIndex, answerIndex) {
+            // Get questions from the current lesson's quiz or from appState.currentQuestions
+            const questions = (appState.currentQuestions) || 
+                             (appState.currentLesson && appState.currentLesson.content && appState.currentLesson.content.quiz && appState.currentLesson.content.quiz.questions) ||
+                             [];
+            
+            if (!questions[questionIndex]) {
+                console.error('Question not found at index:', questionIndex);
+                return;
+            }
+            
+            const question = questions[questionIndex];
+            const options = document.querySelectorAll('.quiz-option');
+            
+            options.forEach((option, index) => {
+                option.classList.remove('correct', 'incorrect');
+                if (index === question.correct) {
+                    option.classList.add('correct');
+                    option.style.background = '#d4edda';
+                    option.style.borderColor = '#00C896';
+                } else if (index === answerIndex && index !== question.correct) {
+                    option.classList.add('incorrect');
+                    option.style.background = '#f8d7da';
+                    option.style.borderColor = '#dc3545';
+                }
+                option.onclick = null; // Disable further clicks
+            });
+            
+            // Store the answer
+            if (!appState.quizAnswers) appState.quizAnswers = [];
+            appState.quizAnswers[questionIndex] = answerIndex;
+            
+            // Award points for correct answer
+            if (answerIndex === question.correct) {
+                if (!appState.lessonScore) appState.lessonScore = 0;
+                appState.lessonScore += 15;
+            }
+            
+            // Show explanation if available
+            if (question.explanation) {
+                const feedbackDiv = document.getElementById(`questionFeedback${questionIndex}`);
+                if (feedbackDiv) {
+                    const isCorrect = answerIndex === question.correct;
+                    feedbackDiv.style.display = 'block';
+                    feedbackDiv.innerHTML = `
+                        <div style="
+                            padding: 12px;
+                            border-radius: 8px;
+                            background: ${isCorrect ? '#d4edda' : '#f8d7da'};
+                            border: 1px solid ${isCorrect ? '#00C896' : '#dc3545'};
+                            margin-top: 12px;
+                        ">
+                            <strong>${isCorrect ? '✅ Correct!' : '❌ Incorrect'}</strong>
+                            <p style="margin: 8px 0 0 0;">${question.explanation}</p>
+                            ${question.explanationMM ? `<p style="margin: 8px 0 0 0; font-style: italic; color: #666;">${question.explanationMM}</p>` : ''}
+                        </div>
+                    `;
+                }
+            }
+            
+            // Move to next question or enable finish button after a delay
+            setTimeout(() => {
+                if (questionIndex + 1 < questions.length) {
+                    appState.currentQuestionIndex = questionIndex + 1;
+                    const nextQuestionNum = document.getElementById('currentQuestionNum');
+                    if (nextQuestionNum) {
+                        nextQuestionNum.textContent = questionIndex + 2;
+                    }
+                    document.getElementById('quizContainer').innerHTML = renderQuizQuestion(
+                        questions[questionIndex + 1],
+                        questionIndex + 1
+                    );
+                } else {
+                    // All questions answered, enable finish button
+                    const finishBtn = document.getElementById('quizNextBtn');
+                    if (finishBtn) {
+                        finishBtn.disabled = false;
+                        finishBtn.style.opacity = '1';
+                        finishBtn.style.cursor = 'pointer';
+                    }
+                }
+            }, 2000); // 2 second delay to read explanation
+        }
+        
+        function nextLessonStep() {
+            appState.currentLessonStep++;
+            if (appState.currentLessonStep < 3) {
+                const lesson = findLessonById(appState.currentLessonId);
+                const steps = ['interactive', 'game', 'quiz'];
+                renderLessonStep(lesson, steps[appState.currentLessonStep]);
+            }
+        }
+        
+        function prevLessonStep() {
+            if (appState.currentLessonStep > 0) {
+                appState.currentLessonStep--;
+                const lesson = findLessonById(appState.currentLessonId);
+                const steps = ['interactive', 'game', 'quiz'];
+                renderLessonStep(lesson, steps[appState.currentLessonStep]);
+            }
+        }
+        
+        function finishLesson() {
+            const lessonId = appState.currentLessonId;
+            const baseCoins = 25;
+            const bonusCoins = Math.max(0, appState.lessonScore);
+            const totalCoins = baseCoins + bonusCoins;
+            
+            // Mark lesson as completed
+            if (!appState.completedLessons.includes(lessonId)) {
+                appState.completedLessons.push(lessonId);
+                appState.lessonsCompleted = Math.min(appState.lessonsCompleted + 1, 3);
+                appState.minutesCompleted = Math.min(appState.minutesCompleted + 8, 15);
+                appState.totalLessons += 1;
+                appState.totalTime += 8;
+                appState.coins += totalCoins;
+                
+                // Check for daily bonuses
+                let bonusCoins = 0;
+                let bonusMessage = '';
+                
+                if (appState.lessonsCompleted === 3) {
+                    bonusCoins += 100;
+                    bonusMessage += '🎯 Daily lesson goal complete! +100 coins\\n';
+                }
+                
+                if (appState.minutesCompleted >= 15) {
+                    bonusCoins += 50;
+                    bonusMessage += '⏰ 15+ minutes study goal complete! +50 coins';
+                }
+                
+                if (bonusCoins > 0) {
+                    appState.coins += bonusCoins;
+                    showModal('🎊 Bonus Earned!', bonusMessage + `\\nTotal coins earned: ${totalCoins + bonusCoins}`);
+                } else {
+                    showModal('🎓 Lesson Complete!', 
+                        `Excellent work! Score: ${appState.lessonScore}pts\\n` +
+                        `Coins earned: ${totalCoins} (${baseCoins} base + ${bonusCoins} bonus)`
+                    );
+                }
+                
+                updateCoinDisplays();
+                updateDailyBonusStatus();
+            }
+            
+            // Return to home page
+            setTimeout(() => {
+                showHome();
+            }, 2000);
+        }
+        
+        function backToLessons() {
+            console.log('Going back from lesson page');
+            
+            // If we came from the home page via "Keep Learning", go back to home
+            // Otherwise go to lessons page
+            if (appState.currentChapter) {
+                console.log('Going to lessons page for chapter:', appState.currentChapter);
+                showPage('lessonsPage');
+                renderLessons(appState.currentChapter);
+            } else {
+                console.log('Going back to home page');
+                showHome();
+            }
+        }
+        
+        // Game functions
+        function startGame(gameType) {
+            showModal('🎮 Game Starting!', `Get ready to play ${gameType.replace('-', ' ')}! This feature is coming soon.`);
+        }
+        
+        // Add to existing progression logic - need chapter completion checks
+        function checkChapterCompletion(chapterId) {
+            const completedLessons = getCompletedLessonsInChapter(chapterId);
+            if (completedLessons >= 9) {
+                // Chapter complete - check if it's chapter 4 or 9 for recap quiz
+                const chapterNumber = chapterId % 10;
+                if (chapterNumber === 4 || chapterNumber === 9) {
+                    showRecapQuiz(chapterId, chapterNumber === 9 ? 'module' : 'chapter');
+                }
+            }
+        }
+        
+        function showRecapQuiz(id, type) {
+            showModal('📋 Recap Required!', 
+                `Congratulations on completing this ${type}! You need to pass a recap quiz to continue to the next ${type === 'chapter' ? 'chapter' : 'module'}.`
+            );
+        }
+        
+        function findNextAvailableLesson() {
+            // Simple logic to find next lesson - for now return a lesson from Chapter 3
+            // In real app, this would check user's actual progress
+            const currentChapter = 23; // Module 2, Chapter 3
+            const currentLesson = 5; // Lesson 5
+            const lessonId = currentChapter * 10 + currentLesson; // 235
+            
+            // Check if this lesson is already completed
+            if (!appState.completedLessons.includes(lessonId)) {
+                return { id: lessonId, title: `Lesson ${currentLesson}` };
+            }
+            
+            // If current lesson is done, find next available lesson
+            for (let lesson = currentLesson + 1; lesson <= 9; lesson++) {
+                const nextId = currentChapter * 10 + lesson;
+                if (!appState.completedLessons.includes(nextId)) {
+                    return { id: nextId, title: `Lesson ${lesson}` };
+                }
+            }
+            
+            // If all lessons in current chapter done, return first lesson of next chapter
+            return { id: 241, title: "Lesson 1" }; // Chapter 4, Lesson 1
+        }
+        
+        // Open profile
+        function openProfile() {
+            const achievements = appState.totalLessons >= 5 ? '🏆 First Steps Achievement Unlocked!' : 'Complete 5 lessons to unlock your first achievement!';
+            showModal('👤 Your Profile', `Level: ${Math.floor(appState.totalLessons / 10) + 1}\nTotal Coins: ${appState.coins}\nLessons Completed: ${appState.totalLessons}\nCurrent Streak: ${appState.currentStreak} days\n\n${achievements}`);
+        }
+        
+        // Show modal
+        function showModal(title, message) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalMessage').style.whiteSpace = 'pre-line';
+            document.getElementById('modalMessage').textContent = message;
+            document.getElementById('modal').style.display = 'block';
+        }
+        
+        // Show modal with HTML content
+        function showModalHTML(title, htmlContent) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalMessage').style.whiteSpace = 'normal';
+            document.getElementById('modalMessage').innerHTML = htmlContent;
+            document.getElementById('modal').style.display = 'block';
+        }
+        
+        // Close modal
+        function closeModal() {
+            document.getElementById('modal').style.display = 'none';
+        }
+        
+        // Reset progress (for demo purposes)
+        function resetProgress() {
+            appState = {
+                coins: 100,
+                lessonsCompleted: 0,
+                minutesCompleted: 0,
+                totalLessons: 0,
+                currentStreak: 0,
+                totalTime: 0,
+                completedLessons: [],
+                currentModule: null,
+                currentChapter: null
+            };
+            updateUI();
+            saveState();
+            showModal('🔄 Progress Reset', 'Your progress has been reset for demo purposes!');
+        }
+        
+        // Function to start the current lesson directly
+        function startCurrentLesson() {
+            // Find the next uncompleted lesson
+            const nextLesson = findNextAvailableLesson();
+            if (nextLesson) {
+                console.log('Starting current lesson:', nextLesson);
+                startLessonById(nextLesson.id);
+            } else {
+                // If no lessons available, show modules page
+                showModal('🎉 All Caught Up!', 'You have completed all available lessons! Visit the learning map to explore more content.');
+                setTimeout(() => {
+                    showModules();
+                }, 2000);
+            }
+        }
+        
+        // Add missing showStats function
+        function showStats() {
+            showModal('📊 Statistics', 'Detailed statistics feature coming soon! Track your progress, streaks, and achievements.');
+        }
+        
+        // Add missing helper functions
+        function getLessonsForModule(moduleId) {
+            const lessons = [];
+            for (let chapterId = 1; chapterId <= 9; chapterId++) {
+                const chapterLessons = getLessonsForChapter(moduleId * 10 + chapterId);
+                lessons.push(...chapterLessons);
+            }
+            return lessons;
+        }
+        
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show target page
+            document.getElementById(pageId).classList.add('active');
+        }
+        
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM Content Loaded - Initializing app...');
+            loadState();
+            
+            // Test button clicks
+            console.log('App state:', appState);
+            console.log('Keep Learning button should work now');
+            
+            // Add keyboard shortcuts
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'r' && e.metaKey) {
+                    e.preventDefault();
+                    resetProgress();
+                }
+            });
+        });
+        
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('modal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>

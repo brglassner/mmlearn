@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BigBrain Myanmar</string>
+    
+    <!-- Home Screen -->
+    <string name="welcome_back">Welcome back, %1$s!</string>
+    <string name="level_text">You\'re on Level %1$d</string>
+    <string name="todays_goal">Today\'s Goal</string>
+    <string name="lessons">Lessons</string>
+    <string name="minutes">Minutes</string>
+    <string name="continue_learning">Continue Learning</string>
+    <string name="quick_actions">Quick Actions</string>
+    <string name="learn">Learn</string>
+    <string name="start_lessons">Start lessons</string>
+    <string name="profile">Profile</string>
+    <string name="view_progress">View progress</string>
+    <string name="recent_achievements">Recent Achievements</string>
+    <string name="your_progress">Your Progress</string>
+    <string name="streak">Streak</string>
+    <string name="time">Time</string>
+    
+    <!-- Modules Screen -->
+    <string name="learning_path">Learning Path</string>
+    <string name="progress">Progress</string>
+    <string name="completed">Completed</string>
+    <string name="locked">Locked</string>
+    
+    <!-- Lesson Screen -->
+    <string name="lesson_content">Lesson Content</string>
+    <string name="lesson_description">This is where the interactive lesson content will be displayed.</string>
+    <string name="complete_lesson">Complete Lesson</string>
+    
+    <!-- Common -->
+    <string name="back">Back</string>
+    <string name="coins">Coins</string>
+    <string name="level">Level</string>
+    <string name="achievement">Achievement</string>
+    <string name="loading">Loading...</string>
+    <string name="error">Error</string>
+    
+    <!-- Myanmar Translations -->
+    <string name="app_name_mm">BigBrain မြန်မာ</string>
+    <string name="welcome_back_mm">ပြန်လာတာကို ကြိုဆိုပါတယ်၊ %1$s!</string>
+    <string name="level_text_mm">သင်သည် အဆင့် %1$d တွင် ရှိပါသည်</string>
+    <string name="todays_goal_mm">ယနေ့ရဲ့ ရည်မှန်းချက်</string>
+    <string name="lessons_mm">သင်ခန်းစာများ</string>
+    <string name="minutes_mm">မိနစ်များ</string>
+    <string name="continue_learning_mm">ဆက်လက် သင်ယူပါ</string>
+    <string name="learn_mm">သင်ယူပါ</string>
+    <string name="profile_mm">ကိုယ်ရေးအချက်အလက်</string>
+</resources>

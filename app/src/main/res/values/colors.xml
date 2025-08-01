@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    
+    <!-- BigBrain App Colors -->
+    <color name="primary_blue">#FF2E5BFF</color>
+    <color name="primary_blue_light">#FF6B85FF</color>
+    <color name="primary_blue_dark">#FF1A42D8</color>
+    
+    <color name="secondary_green">#FF00C896</color>
+    <color name="secondary_green_light">#FF4DDBB8</color>
+    <color name="secondary_green_dark">#FF00A378</color>
+    
+    <color name="accent_orange">#FFFF6B35</color>
+    <color name="accent_orange_light">#FFFF8F6B</color>
+    <color name="accent_orange_dark">#FFE55129</color>
+    
+    <color name="gold_yellow">#FFFFD700</color>
+    <color name="gold_yellow_light">#FFFFE055</color>
+    <color name="gold_yellow_dark">#FFD4B800</color>
+    
+    <color name="error_red">#FFFF3B30</color>
+    <color name="warning_yellow">#FFFFCC02</color>
+    <color name="success_green">#FF34C759</color>
+    
+    <color name="background_light">#FFF8F9FA</color>
+    <color name="background_dark">#FF1A1A1A</color>
+    <color name="surface_light">#FFFFFFFF</color>
+    <color name="surface_dark">#FF2D2D2D</color>
+    
+    <color name="text_primary">#FF1A1A1A</color>
+    <color name="text_secondary">#FF666666</color>
+    <color name="text_tertiary">#FF999999</color>
+</resources>

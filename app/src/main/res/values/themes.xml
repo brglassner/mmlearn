@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.BigBrainMM" parent="Theme.Material3.DayNight">
+        <!-- Customize your light theme here. -->
+        <item name="colorPrimary">@color/primary_blue</item>
+        <item name="colorSecondary">@color/secondary_green</item>
+        <item name="colorAccent">@color/accent_orange</item>
+    </style>
+
+    <style name="Theme.BigBrainMM" parent="Base.Theme.BigBrainMM" />
+</resources>

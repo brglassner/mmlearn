@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="svg8665" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" version="1.1" viewBox="0 0 254.4 257">
+  <!-- Generator: Adobe Illustrator 29.2.1, SVG Export Plug-In . SVG Version: 2.1.0 Build 116)  -->
+  <defs>
+    <style>
+      .st0, .st1 {
+        fill: #fff4db;
+      }
+
+      .st2 {
+        fill: #ffd848;
+        stroke: #c35a04;
+        stroke-width: 4.3px;
+      }
+
+      .st2, .st3 {
+        stroke-miterlimit: 15.1;
+      }
+
+      .st4 {
+        fill: url(#linear-gradient2);
+      }
+
+      .st5 {
+        fill: url(#linear-gradient1);
+      }
+
+      .st3 {
+        fill: none;
+        stroke: url(#linear-gradient3);
+        stroke-width: 4.2px;
+      }
+
+      .st6 {
+        fill: url(#linear-gradient);
+      }
+
+      .st1 {
+        isolation: isolate;
+        opacity: .6;
+      }
+    </style>
+    <linearGradient id="linear-gradient" x1="-75.4" y1="390.5" x2="-75.7" y2="323.5" gradientTransform="translate(416.8 1415) scale(3.6 -3.6)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffd256"/>
+      <stop offset="0" stop-color="#ffa300"/>
+      <stop offset=".2" stop-color="#df8300"/>
+      <stop offset=".5" stop-color="#ffca39"/>
+      <stop offset=".8" stop-color="#e28802"/>
+      <stop offset=".9" stop-color="#ffa300"/>
+      <stop offset="1" stop-color="#ffd256"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient1" x1="-113.2" y1="266.2" x2="-59.9" y2="266.2" gradientTransform="translate(447.3 1134.3) scale(3.9 -3.8)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffda55"/>
+      <stop offset="1" stop-color="#ffc921"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient2" x1="-103.7" y1="372.7" x2="-69.2" y2="345.9" gradientTransform="translate(424.7 1486.9) scale(3.7 -3.8)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffcd43"/>
+      <stop offset="1" stop-color="#fcb800"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient3" x1="-107.8" y1="359" x2="-64.3" y2="359" gradientTransform="translate(424.7 1486.9) scale(3.7 -3.8)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffbf0f"/>
+      <stop offset="1" stop-color="#ffc32e"/>
+    </linearGradient>
+  </defs>
+  <sodipodi:namedview id="base" bordercolor="#666666" borderopacity="1.0" inkscape:current-layer="layer1" inkscape:cx="253.80188" inkscape:cy="268.15384" inkscape:document-units="mm" inkscape:pageopacity="0.0" inkscape:pageshadow="2" inkscape:window-height="1017" inkscape:window-maximized="1" inkscape:window-width="1920" inkscape:window-x="-8" inkscape:window-y="-8" inkscape:zoom="0.98994949" pagecolor="#ffffff" showgrid="false" units="px"/>
+  <g id="layer1" inkscape:groupmode="layer" inkscape:label="Layer 1">
+    <g id="g9306">
+      <path id="path8480" class="st2" d="M104.4,2.1c-56.5,0-102.3,56.6-102.3,126.3,0,69.8,45.8,126.3,102.3,126.3,7.6,0,15,0,22.7,0,7.8,0,15.2,0,22.8,0,56.5,0,102.3-56.6,102.3-126.3,0-69.8-45.8-126.3-102.3-126.3-7.6,0-15,0-22.7,0-7.8,0-15.2,0-22.8,0h0Z" inkscape:connector-curvature="0" sodipodi:nodetypes="cccscccsc"/>
+      <ellipse id="ellipse8482" class="st6" cx="146.8" cy="128.5" rx="98.3" ry="120.6"/>
+      <path id="path8484" class="st5" d="M212.8,128.4c0,68.6-46.7,124.2-104.2,124.2S4.3,197,4.3,128.4h0c0-68.6,46.7-124.2,104.2-124.2h0c57.6,0,104.2,55.6,104.2,124.2h0Z" inkscape:connector-curvature="0"/>
+      <path id="path8486" class="st0" d="M109.1,4.8c-31.4-.8-64.4,18.9-84.5,51.5C4.9,88.6,1.2,128.3,14,158.6c-4.2-27.1-.6-56.3,13.5-82.2,8.7-16,20.1-31.9,32.8-42.1,25.9-20.7,59.4-26.2,87.3-15.9-.8-.7-1.7-1.4-2.5-2-10.5-7.4-22.8-11.4-36-11.7h0Z" inkscape:connector-curvature="0" sodipodi:nodetypes="ccccsccc"/>
+      <ellipse id="ellipse8488" class="st4" cx="108.5" cy="129.8" rx="78" ry="96.4"/>
+      <ellipse id="ellipse8490" class="st3" cx="108.5" cy="129.8" rx="78" ry="96.4"/>
+      <path id="path8496" class="st1" d="M146.3,226.4c9.4-3.5,24-12.6,32.7-26.2,10-15,15.1-33.6,11.5-57.1-.9,25-9.6,40-12.2,44.9-6.3,11.8-16.6,23.2-24,28.2-5.6,3.8-17.1,11.5-34,14.3,10.6,1.3,21.9-2.6,26.2-4.2h0Z" inkscape:connector-curvature="0" sodipodi:nodetypes="sccsscs"/>
+    </g>
+  </g>
+</svg>
